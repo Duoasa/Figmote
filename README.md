@@ -14,6 +14,8 @@
 
 连接能在本机执行命令的 Agent 与 Figma。Figmote 通过本地 Figma 插件读取和修改画板。
 
+**0.2.0 更新**　用 `$fig` 批量创建组件、插槽和变量，在新版插件面板查看操作进度，按选区逐项截图并只补缺图。现支持原生 3D、Shader 双倍率预览、FigJam 页面复制、Slides 定向编辑、SwiftUI 索引、本地 Code Connect 模板，以及网页中的 SVG 与位图。已有用户更新后，重启 Figmote 服务并重新打开配套插件。运行 `figmote guide builder-batch` 查看示例。
+
 ## 提示词安装
 
 **推荐使用提示词安装。** 复制下面这段话，发给能在 Figma Desktop 所在机器上运行终端命令的 Agent，例如 Codex：
@@ -50,6 +52,18 @@ figmote call get_selection
 ```
 
 连接多个文件时，先从 `figmote status` 取得目标文件的连接 ID，再运行 `figmote select CONNECTION_ID`。升级时在原仓库目录运行 `git pull --ff-only` 和 `npm ci`，重启服务并重新运行 Figma 插件。默认端口为 3055；端口已被占用时可使用 `figmote serve --port 3057`。
+
+## 内置使用帮助
+
+安装包内置全部 43 项工具的功能说明、提示词示例，以及安装、连接、设计和排错指南。让 Agent 加载包内 `skills/figma-workbench/SKILL.md`；安装时按该 Agent 支持的技能机制注册，或在项目说明中记录 CLI 入口。新会话能否自动发现技能取决于 Agent 的配置。
+
+可以直接问：“Figmote 能做什么？”“怎样按已有设计生成新页面？”“连接失败怎么办？”Agent 会查阅内置帮助，再给出步骤和示例。帮助无需启动服务或连接 Figma。
+
+```sh
+figmote guide
+figmote guide help-features
+figmote guide help-troubleshooting
+```
 
 ## 功能
 

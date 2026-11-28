@@ -1,10 +1,10 @@
-# Local figma-use contract (Codex Figma plugin 17.0.0 baseline)
+# Local figma-use contract (Codex Figma plugin 21.0.0 local subset)
 
-Read this guide before writing Plugin API code. This implements the documented helper contract in the real Figma editor, not the private cloud executor. See `docs/figma-use-17-alignment.md` for exact differences. Use `figma_status` to verify companion featureVersion >= 7 for corrected comparison, >= 6 for other quality/recovery tools and options, >= 5 for semantic/workflow tools, >= 4 for earlier capability/motion reads, or >= 3 for legacy core scripts. Read `components-variables` as well for ANY component creation, `figjam-slides` for those editors, and [local workflows](local-workflows.md) for structured authoring, baselines, project reuse and media.
+Read this guide before writing Plugin API code. This implements the documented helper contract in the real Figma editor, not the private cloud executor. Use `figmote status` to verify companion featureVersion >= 7 for corrected comparison, >= 6 for other quality/recovery tools and options, >= 5 for semantic/workflow tools, >= 4 for earlier capability/motion reads, or >= 3 for legacy core scripts. Read `components-variables` as well for ANY component creation, `figjam-slides` for those editors, and [local workflows](local-workflows.md) for structured authoring, baselines, project reuse and media.
 
 ## Invocation and output
 
-Local `sessionId` is optional: missing/stale task IDs bootstrap within the current Work and workspace; known foreign IDs are rejected. `create_session({fileKey,description})` remains available. Always use the intended fileKey; task metadata never bypasses document binding. A private file uses `local:<connectionId>`.
+Local `sessionId` is optional: missing/stale task IDs bootstrap within the current agent session and workspace; known foreign IDs are rejected. `create_session({fileKey,description})` remains available. Always use the intended fileKey; task metadata never bypasses document binding. A private file uses `local:<connectionId>`.
 
 Write a plain asynchronous JavaScript body: top-level `await` and `return`; NO extra IIFE. Console output is not tool output. Return all affected node, variable, collection, style and component IDs plus relevant counts/names/bounds. IDs persist; JavaScript variables do not. Do not call closePlugin or replace the companion UI/message handler. Scripts have no host filesystem APIs.
 

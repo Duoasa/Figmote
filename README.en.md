@@ -14,6 +14,8 @@
 
 Connect an agent that can run local commands to Figma. Figmote reads and edits the canvas through a local Figma plugin.
 
+**New in 0.2.0**　Build components, slots and variables with `$fig`. Follow operations in the plugin panel, preview a selection in order and retry missing screenshots. Protocol 8 adds native 3D, shader previews at two scales, FigJam page cloning, targeted slide edits, SwiftUI indexing, local Code Connect templates and SVG/raster webpage capture. After updating, restart the service and reopen the companion. Run `figmote guide builder-batch` for examples.
+
 ## Install with a prompt
 
 **Recommended.** Send this prompt to an agent such as Codex that can run terminal commands on the same machine as Figma Desktop:

@@ -1,6 +1,6 @@
 {
   "name": "figmote",
-  "version": "0.1.0-dev.0",
+  "version": "0.2.0",
   "description": "Read, edit, and verify Figma designs from local AI agents.",
   "type": "module",
   "license": "MIT",

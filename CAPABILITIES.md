@@ -1,6 +1,6 @@
 # Local capability inventory
 
-The extraction baseline is DSH to Figma 0.4.1 at [20ae81a](https://github.com/Duoasa/DSH-to-Figma/tree/20ae81a6196526159bbc3b1bea63e5aa3b5054dc). All 43 local catalog entries are carried into Figmote. Four operate on a workspace without an open Figma file. The scope column describes where an operation is coordinated, not necessarily a single plugin call. The inventory records implementation coverage, not per-agent visual acceptance.
+Figmote 0.2.0 implements the local companion workflows from [DSH to Figma v0.5.0](https://github.com/Duoasa/DSH-to-Figma/tree/v0.5.0). All 43 local catalog entries are carried into Figmote. Four operate on a workspace without an open Figma file. The scope column describes where an operation is coordinated, not necessarily a single plugin call. The inventory records implementation coverage, not per-agent visual acceptance.
 
 ## Canvas and context
 
@@ -10,7 +10,7 @@ The extraction baseline is DSH to Figma 0.4.1 at [20ae81a](https://github.com/Du
 | `use_figma` | Bound document | Run JavaScript using the figma-use 17 contract in the selected local Figma document. |
 | `get_selection` | Bound document | Read the current page and selected nodes. |
 | `get_metadata` | Bound document | Read a bounded layer tree; prefer summary for discovery. |
-| `get_screenshot` | Bound document | Return an actual PNG screenshot as an image result. |
+| `get_screenshot` | Bound document | Capture a node, ordered IDs or the selection. Match each item to its PNG by imageIndex and retry missing IDs. |
 | `get_design_context` | Bound document | Read a target subtree and CSS for design-to-code work. |
 | `get_figjam` | Bound document | Read FigJam structure. |
 | `get_component_context` | Bound document | Read component, component set or instance properties and descendants. |
@@ -72,9 +72,11 @@ The extraction baseline is DSH to Figma 0.4.1 at [20ae81a](https://github.com/Du
 | figma_status | `figmote status` lists live connections and the session binding. |
 | figma_setup | `figmote serve` prepares the paired companion and prints its absolute manifest path. |
 | figma_select_document | `figmote select <connectionId>` binds one session to an open document. |
-| figma_read_guide | README, bundled agent skill and local workflow references. |
+| figma_read_guide | `figmote guide [TOPIC]` reads bundled offline help, feature explanations and prompt examples without a running service. |
 | figma_reconnect | Official MCP catalog refresh is outside the local extraction. Reopen the companion and explicitly select its new connection. |
 
 Canvas writes run only in the local plugin. Browser capture requires a supported installed browser. Video, shaders, libraries and native specifications depend on the editor APIs, available fonts, account and file type. An operation can partially modify a document. Read operation status and reconcile before retrying. Workspace-only recipes, component indexes and mapping files do not require an open document.
 
 The DSH host owns native tool registration, prompt injection and chat attachment lookup. Standalone agents read the current design reference from status or get_design_reference and pass reference images by workspace path. Native integrations can supply an attachment reader and message lookup to the runtime.
+
+Companion protocol 8 adds the $fig builder, scoped queries, native slots, library imports, SVG components, 3D poses and CSS tracks, FigJam page cloning, targeted slide edits, shader previews, SwiftUI indexing, local Code Connect templates and bounded webpage SVG/raster import. The panel reports activity, preserves ordering during local previews and supports capture retry by ID. See [builder and batch capture](skills/figma-workbench/references/builder-batch.md).

@@ -38,13 +38,13 @@ test(
           })
         ).stdout,
       )
-    const first = await connect(bridge, 'First', 7),
+    const first = await connect(bridge, 'First', 8),
       second = await connect(bridge, 'Second', 7)
     assert.equal((await cmd('status')).documents.length, 2)
     await cmd('select', first)
     await call('select', { connectionId: second }, context)
     assert.equal((await call('status', {}, context)).structuredContent.documentBinding.id, second)
-    const { runtime, page } = await fixtureRuntime()
+    const { runtime, page, figma } = await fixtureRuntime()
     const script = join(home, 'create.js')
     await writeFile(
       script,
@@ -62,6 +62,37 @@ test(
     ])
     assert.deepEqual(await readFile(shot.images[0].path), PNG)
     assert.equal(page.children.length, 1)
+    // Check v8 over the actual CLI, socket and loopback bridge, including
+    // a batch larger than the separate 12 MiB workspace asset export limit.
+    const ids = [], expected = []
+    for (let i = 0; i < 2; i++) {
+      const node = figma.createFrame()
+      node.name = 'Same name'
+      const bytes = Buffer.alloc(7 * 1024 * 1024, i + 1)
+      PNG.copy(bytes)
+      node.exportAsync = async () => bytes
+      ids.push(node.id)
+      expected.push(bytes)
+    }
+    await writeFile(input, JSON.stringify({ nodeIds: ids }))
+    const [batch] = await Promise.all([
+      cmd('call', 'get_screenshot', '--args-file', input),
+      runJob(bridge, first, runtime),
+    ])
+    assert.deepEqual(batch.result.items.map(item => item.nodeId), ids)
+    for (const [i, item] of batch.result.items.entries()) {
+      assert.deepEqual(await readFile(batch.images[item.imageIndex].path), expected[i])
+    }
+    const gated = await call('get_screenshot', { nodeIds: ids }, context)
+    assert.equal(gated.isError, true)
+    assert.match(JSON.stringify(gated.structuredContent), /reopen the plugin/)
+    const buildArgs = { builder: true, code: "const a=$fig.frame({name:'A'}), b=$fig.frame({name:'B'}); await $fig.done(); return [a.id,b.id]", verify: {resultPath:'$', multiple:true} }
+    await writeFile(input, JSON.stringify(buildArgs))
+    const [built] = await Promise.all([
+      cmd('call','use_figma','--args-file',input), runJob(bridge,first,runtime),
+    ])
+    assert.deepEqual(built.verification.items.map(item => item.nodeId), built.result)
+    assert.equal(built.images.length, 2)
     const failure = await call('use_figma', { code: 'const =broken' }, context)
     assert.equal(failure.isError, true)
     assert.equal(failure.structuredContent.safeToRetryWithoutCanvasRead, true)

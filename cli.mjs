@@ -3,9 +3,10 @@ import { readFile } from 'node:fs/promises'
 import { call } from './client.mjs'
 import { LOCAL_TOOLS } from './index.mjs'
 import { serve } from './lib/service.mjs'
-import { saveAssets } from './lib/assets.mjs'
+import { saveScreenshots } from './lib/assets.mjs'
 
 const usage = `figmote serve [--port PORT]
+figmote guide [TOPIC]
 figmote tools [TOOL]
 figmote status
 figmote select CONNECTION_ID
@@ -16,6 +17,12 @@ Set FIGMOTE_SESSION to a stable, unique name for each conversation.
 Run client commands from the intended workspace. Optional: FIGMOTE_HOME.`
 async function main([command, ...args]) {
   if (!command || command === '--help' || command === 'help') return console.log(usage)
+  if (command === 'guide') {
+    const topics = ['assets-scenes', 'builder-batch', 'components-variables', 'custom-animation-styles', 'design-to-code', 'figjam-slides', 'help-connection', 'help-design', 'help-features', 'help-motion', 'help-troubleshooting', 'local-workflows', 'motion', 'plugin-api', 'specs', 'text-motion', 'user-guide', 'workflow']
+    const topic = args[0] || 'user-guide'
+    if (args.length > 1 || !topics.includes(topic)) throw new Error('Available guide topics: ' + topics.join(', '))
+    return console.log(await readFile(new URL('./skills/figma-workbench/references/' + topic + '.md', import.meta.url), 'utf8'))
+  }
   if (command === 'serve') {
     if (args.length && (args.length !== 2 || args[0] !== '--port')) throw new Error(usage)
     const service = await serve({ port: args.length ? Number(args[1]) : 3055 })
@@ -50,7 +57,7 @@ async function main([command, ...args]) {
   const images = response.content.filter((block) => block.type === 'image')
   if (images.length) {
     try {
-      value.images = await saveAssets(
+      value.images = await saveScreenshots(
         process.cwd(),
         images.map((image, i) => ({ ...image, name: 'preview-' + (i + 1) + '.bin' })),
       )
