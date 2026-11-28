@@ -1,6 +1,6 @@
 <div align="center">
 
-![Figmote：エージェントで Figma のキャンバスを操作](assets/brand/github-header.png)
+![Figmote：エージェントで Figma のキャンバスを操作](https://raw.githubusercontent.com/Duoasa/Figmote/main/assets/brand/github-header.png)
 
 # Figmote
 
@@ -14,14 +14,16 @@
 
 ローカルコマンドを実行できるエージェントと Figma を接続します。Figmote はローカルの Figma プラグインを通じてキャンバスを読み取り、編集します。
 
+**0.2.0 の変更**　`$fig` でコンポーネント、スロット、変数を一括作成できます。パネルで操作状況を確認し、選択したノードを順番にプレビューして、不足分だけ再取得できます。3D、Shader の 1×・2× プレビュー、FigJam ページ複製、スライド編集、SwiftUI 検索、ローカル Code Connect テンプレート、Web ページの SVG・画像取り込みにも対応しました。更新後はサービスとプラグインを再起動してください。使用例は `figmote guide builder-batch` で確認できます。
+
 ## プロンプトでインストール
 
 **推奨の方法です。** 次の文章を、Figma Desktop と同じマシンでターミナルを操作できるエージェント（Codex など）に送ってください。
 
 ```text
-https://github.com/Duoasa/Figmote から Figmote をインストール、または更新してください。
-README を読み、Node.js のバージョンを確認してください。初回はリポジトリをクローンし、npm ci と npm link を実行してください。
-更新時は元のディレクトリ、データ保存先、ポートを引き継いでください。figmote serve を起動し、実行したままにしてください。
+npm パッケージの Figmote をインストール、または更新してください（プロジェクト説明 https://github.com/Duoasa/Figmote）。
+Node.js 22 以降を確認し、初回は npm install -g figmote@latest を実行してください。
+更新時は元のインストール方法、データ保存先、ポートを引き継ぎ、figmote serve を起動したままにしてください。
 manifest.json のフルパスを示し、Figma Desktop でインポートして対象ファイルで Figmote · Local を起動する手順を案内してください。
 この会話専用の FIGMOTE_SESSION を設定し、figmote status を実行してください。複数のファイルが接続されている場合は、
 対象を確認してから figmote select で選択してください。最後に現在のページまたは選択範囲を読み取ってください。
@@ -32,10 +34,7 @@ manifest.json のフルパスを示し、Figma Desktop でインポートして�
 Figma Desktop を使う Mac に Node.js 22 以降をインストールし、以下を実行します。
 
 ```sh
-git clone https://github.com/Duoasa/Figmote.git
-cd Figmote
-npm ci
-npm link
+npm install -g figmote@latest
 figmote serve
 ```
 
@@ -49,7 +48,11 @@ figmote status
 figmote call get_selection
 ```
 
-複数のファイルを接続した場合は `figmote status` で対象ファイルの接続 ID を確認し、`figmote select CONNECTION_ID` を実行します。更新時は元のリポジトリで `git pull --ff-only` と `npm ci` を実行し、サービスと Figma プラグインを再起動します。既定のポートは 3055 です。使用中の場合は `figmote serve --port 3057` で別のポートを指定できます。
+複数のファイルを接続した場合は `figmote status` で対象ファイルの接続 ID を確認し、`figmote select CONNECTION_ID` を実行します。npm 版を更新するには `npm install -g figmote@latest` を実行します。ソースから導入した場合は元のディレクトリで `git pull --ff-only` と `npm ci` を実行します。元のデータ保存先とポートでサービスを再起動し、Figma でプラグインを開き直します。0.2.0 ではタイトルが **Figmote · 0.2.0** になり、`figmote status` で対象ファイルの `featureVersion: 8` を確認できます。既定のポートは 3055 です。使用中の場合は `figmote serve --port 3057` で別のポートを指定できます。
+
+## 内蔵ガイド
+
+`figmote guide` で利用案内、`figmote guide help-features` で全 43 ツールの説明とプロンプト例、`figmote guide builder-batch` でコンポーネントや一括撮影の例を確認できます。Figma に接続する前でも利用できます。
 
 ## 機能
 

@@ -203,11 +203,14 @@ export async function startRuntime({ home = defaultHome(), port = 3055, timeoutM
         if (
           tool.name === 'use_figma' &&
           args.verify &&
-          (Boolean(args.verify.nodeId) === Boolean(args.verify.resultPath) ||
+          ([args.verify.nodeId, args.verify.nodeIds, args.verify.resultPath].filter(Boolean).length !== 1 ||
             (args.verify.resultPath &&
               !/^(?:\$|[A-Za-z_][A-Za-z0-9_]*)(?:\.[A-Za-z_][A-Za-z0-9_]*)*$/.test(args.verify.resultPath)))
         )
-          throw Error('verify requires exactly one nodeId or resultPath')
+          throw Error('verify requires exactly one nodeId or resultPath or nodeIds')
+        if (tool.name === 'get_screenshot' && [args.nodeId, args.nodeIds, args.selection].filter(v => v !== undefined).length > 1)
+          throw Error('Choose only one screenshot target: nodeId, nodeIds or selection')
+        if (args.verify?.multiple && !args.verify.resultPath) throw Error('verify.multiple requires resultPath')
         const readProgram =
           tool.name === 'use_figma' && args.readOnly ? readOnlyProgram(preparedCode) : undefined
         if (args.readOnly && args.trackCreated) throw Error('readOnly and trackCreated cannot be combined')
