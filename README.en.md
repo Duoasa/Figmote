@@ -1,6 +1,6 @@
 <div align="center">
 
-![Figmote — agent control for Figma](assets/brand/github-header.png)
+![Figmote — agent control for Figma](https://raw.githubusercontent.com/Duoasa/Figmote/main/assets/brand/github-header.png)
 
 # Figmote
 
@@ -21,9 +21,9 @@ Connect an agent that can run local commands to Figma. Figmote reads and edits t
 **Recommended.** Send this prompt to an agent such as Codex that can run terminal commands on the same machine as Figma Desktop:
 
 ```text
-Install or update Figmote from https://github.com/Duoasa/Figmote.
-Read the README and check my Node.js version. For a fresh install, clone the repo, then run npm ci and npm link.
-For an update, reuse the existing checkout, state directory and port. Start figmote serve and keep it running.
+Install or update the npm package figmote (project README: https://github.com/Duoasa/Figmote).
+Check for Node.js 22 or newer. For a fresh install, run npm install -g figmote@latest.
+For an existing install, keep its installation method, state directory and port. Start figmote serve and keep it running.
 Give me the full path to manifest.json. Show me how to import it in Figma Desktop and run Figmote · Local in my target file.
 Set a unique FIGMOTE_SESSION for this conversation. Run figmote status. If several files are connected, confirm which
 one I want and bind it using figmote select. Then read my current page or selection.
@@ -34,10 +34,7 @@ one I want and bind it using figmote select. Then read my current page or select
 On the Mac running Figma Desktop, install Node.js 22 or newer, then run:
 
 ```sh
-git clone https://github.com/Duoasa/Figmote.git
-cd Figmote
-npm ci
-npm link
+npm install -g figmote@latest
 figmote serve
 ```
 
@@ -51,7 +48,11 @@ figmote status
 figmote call get_selection
 ```
 
-With multiple files connected, get the target connection ID from `figmote status` and run `figmote select CONNECTION_ID`. To update, run `git pull --ff-only` and `npm ci` in the original checkout, restart the service, then reopen the Figma plugin. The default port is 3055. If it is occupied, use `figmote serve --port 3057`.
+With multiple files connected, get the target connection ID from `figmote status` and run `figmote select CONNECTION_ID`. To update an npm installation, run `npm install -g figmote@latest`. For a source checkout, use `git pull --ff-only` and `npm ci` in the original directory. Restart the service with its original state directory and port, then reopen the plugin in Figma. For 0.2.0, look for **Figmote · 0.2.0** in the title bar and `featureVersion: 8` on the connected document in `figmote status`. The default port is 3055. If it is occupied, use `figmote serve --port 3057`.
+
+## Built-in guides
+
+Run `figmote guide` for the user guide, `figmote guide help-features` for all 43 tools and prompt examples, or `figmote guide builder-batch` for components and ordered screenshots. These commands work before a Figma file is connected.
 
 ## Features
 

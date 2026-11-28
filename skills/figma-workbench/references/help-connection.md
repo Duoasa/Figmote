@@ -1,5 +1,9 @@
 # 安装、连接与更新
 
+## 从 npm 安装
+
+在 Figma Desktop 所在的 Mac 上确认 Node.js 22+，运行 `npm install -g figmote@latest`，再运行 `figmote serve`。npm 版升级使用同一条安装命令。沿用原数据目录和端口重启服务，在 Figma 中重新运行插件。
+
 ## 本地包安装
 
 提示词：“请安装我提供的 Figmote .tgz。先读包内 README 与技能说明，检查本机 Node.js 22+，安装到固定目录，按当前 Agent 支持的机制配置技能入口。启动服务，给我 manifest.json 完整路径，指导导入并检查连接。”
